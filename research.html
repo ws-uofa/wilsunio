@@ -53,6 +53,15 @@
                         <span class="en">I proposed <strong>AnchorQE</strong> to give the original query and its expansion separate representations. It combines the two vectors using a weight estimated from the first few unlabeled queries in a stream. The calibration gives expansions more weight when they retrieve well on those queries and return evidence consistent with the original queries.</span>
                         <span class="zh">我提出的 <strong>AnchorQE</strong> 分别对原始查询和扩展文本进行编码，再将两个向量加权组合。我用查询流开头的少量无标签查询校准权重。如果扩展文本在这些查询上检索效果好，且找回的证据与原始查询一致，就给扩展向量更高的权重。</span>
                     </p>
+                    <figure class="research-figure">
+                        <a class="research-figure-image" href="assets/anchorqe_figure2.webp" target="_blank" rel="noopener noreferrer">
+                            <img src="assets/anchorqe_figure2.webp" width="2006" height="540" alt="Four ways to integrate a query expansion. AnchorQE combines the query and expansion vectors before a single index request." loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>
+                            <span class="en"><strong>Figure 2 from the AnchorQE paper.</strong> Four methods use the same query, generated expansion, and frozen retriever. AnchorQE combines the two vectors before retrieval, so it needs only one index request.</span>
+                            <span class="zh"><strong>AnchorQE 论文图 2。</strong>四种方法使用相同的查询、生成的扩展文本和冻结的检索器。AnchorQE 在检索前将查询向量与扩展向量加权组合，因此只需访问索引一次。</span>
+                        </figcaption>
+                    </figure>
                     <p class="item-desc">
                         <span class="en">With the same expansions, AnchorQE improved retrieval effectiveness by up to <strong>12.89%</strong> over expansion-only or text-concatenation baselines across TREC-DL, LoTTE, and BEIR. This result made me curious about what a single query vector preserves when we add useful but noisy information.</span>
                         <span class="zh">在 TREC-DL、LoTTE 和 BEIR 上，使用相同的扩展文本，AnchorQE 相较于仅使用扩展或直接拼接文本的基线，检索效果最高相对提升了 <strong>12.89%</strong>。这让我想进一步弄清楚，当新增信息既有帮助又含有噪声时，单个查询向量还能保留原意中的哪些部分。</span>
@@ -136,7 +145,7 @@
                     </div>
                     <p class="item-desc">
                         <span class="en">Developed an <strong>Inverse Reinforcement Learning (IRL)</strong> framework to infer dense, intermediate reward functions from expert chess demonstrations to overcome the temporal credit assignment problem in sparse terminal rewards. We constructed a custom <strong>Gymnasium</strong> environment and a <strong>ResNet</strong>-based reward model to map temporally stacked board states to scalar evaluative signals. Through saliency map analysis, the project demonstrated that CNN-based IRL is particularly effective at capturing "visual" strategic patterns and human-like positional intuition compared to pure engine calculation.</span>
-                        <span class="zh">开发了一套<strong>对抗性逆强化学习（IRL）</strong>框架，从专家棋谱中推断稠密的中间奖励函数，以解决稀疏终端奖励带来的信用分配难题。构建了自定义 <storng>Gymnasium</strong> 环境和基于 <strong>ResNet</strong> 的奖励模型，将时序堆叠的棋盘状态映射为标量评估信号。通过显著性图（Saliency Maps）分析，该项目证明了相比于纯引擎计算，基于 CNN 的 IRL 在捕捉“视觉化”策略模式和类人位置直觉方面尤为有效。</span>
+                        <span class="zh">开发了一套<strong>对抗性逆强化学习（IRL）</strong>框架，从专家棋谱中推断稠密的中间奖励函数，以解决稀疏终端奖励带来的信用分配难题。构建了自定义 <strong>Gymnasium</strong> 环境和基于 <strong>ResNet</strong> 的奖励模型，将时序堆叠的棋盘状态映射为标量评估信号。通过显著性图（Saliency Maps）分析，该项目证明了相比于纯引擎计算，基于 CNN 的 IRL 在捕捉“视觉化”策略模式和类人位置直觉方面尤为有效。</span>
                     </p>
                     <div class="tags"><span>IRL</span><span>Gymnasium</span><span>CNN</span></div>
                 </div>
