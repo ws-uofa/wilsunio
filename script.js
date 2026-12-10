@@ -18,7 +18,7 @@ function applyLanguage(lang) {
     document.documentElement.lang = isChinese ? "zh-CN" : "en";
 
     document.querySelectorAll("[data-cv-link]").forEach((link) => {
-        link.setAttribute("href", isChinese ? "assets/cv_zh.pdf" : "assets/cv.pdf");
+        link.setAttribute("href", isChinese ? "assets/cv_zh.pdf" : "assets/Siyuan_Sun_CV.pdf");
     });
 
     if (langToggle) {
