@@ -27,8 +27,8 @@
                 <span class="en">Research & Projects</span><span class="zh">科研与项目</span>
             </h1>
             <p class="affiliation">
-                <span class="en">My <strong>research</strong> focuses on developing new methods and insights, while my <strong>projects</strong> emphasize the implementation, evaluation, and application of existing approaches.</span>
-                <span class="zh">我的<strong>科研工作</strong>侧重于提出新方法与新认识，<strong>项目</strong>则侧重于已有方法的实现、评估与应用。</span>
+                <span class="en">The cost of updating a language model as new knowledge arrives drew me to retrieval-augmented generation (RAG). I first studied how a retriever can find useful evidence, then how a language model can use that knowledge during generation.</span>
+                <span class="zh">新知识不断出现，更新语言模型的代价却很高。这个问题让我开始关注检索增强生成（RAG）。我最初研究检索器怎样找到有用的证据，随后开始探索语言模型怎样在生成时利用这些知识。</span>
             </p>
         </header>
 
@@ -41,17 +41,44 @@
                 <div class="item">
                     <div class="item-header">
                         <h3>
+                            <span class="en">AnchorQE: Better Integration for Dense Query Expansion</span>
+                            <span class="zh">AnchorQE：面向稠密检索的查询扩展整合</span>
+                        </h3>
+                    </div>
+                    <p class="item-desc">
+                        <span class="en">In Professor Mihai Surdeanu's retrieval course, I found that a dense retriever sometimes returned better results for the original query alone than for the same query with an LLM-generated expansion appended. I suspected that compressing both texts into a single vector could obscure the original intent. To test this, I held the generated text fixed and changed only how it entered the retriever.</span>
+                        <span class="zh">在 Mihai Surdeanu 教授的信息检索课上，我发现，把大语言模型生成的扩展文本拼到查询后面，稠密检索的效果有时反而比只用原始查询更差。我猜想，把两段文本压缩到同一个向量里，可能会冲淡原始查询的意图。为了检验这个猜想，我固定了扩展文本，只改变它与原始查询的整合方式。</span>
+                    </p>
+                    <p class="item-desc">
+                        <span class="en">I proposed <strong>AnchorQE</strong> to give the original query and its expansion separate representations. It combines the two vectors using a weight estimated from the first few unlabeled queries in a stream. The calibration gives expansions more weight when they retrieve well on those queries and return evidence consistent with the original queries.</span>
+                        <span class="zh">我提出的 <strong>AnchorQE</strong> 分别对原始查询和扩展文本进行编码，再将两个向量加权组合。我用查询流开头的少量无标签查询校准权重。如果扩展文本在这些查询上检索效果好，且找回的证据与原始查询一致，就给扩展向量更高的权重。</span>
+                    </p>
+                    <p class="item-desc">
+                        <span class="en">With the same expansions, AnchorQE improved retrieval effectiveness by up to <strong>12.89%</strong> over expansion-only or text-concatenation baselines across TREC-DL, LoTTE, and BEIR. This result made me curious about what a single query vector preserves when we add useful but noisy information.</span>
+                        <span class="zh">在 TREC-DL、LoTTE 和 BEIR 上，使用相同的扩展文本，AnchorQE 相较于仅使用扩展或直接拼接文本的基线，检索效果最高相对提升了 <strong>12.89%</strong>。这让我想进一步弄清楚，当新增信息既有帮助又含有噪声时，单个查询向量还能保留原意中的哪些部分。</span>
+                    </p>
+                    <p class="item-desc">
+                        <span class="en">Accepted to the WSDM 2027 main conference.</span><span class="zh">WSDM 2027 主会已接收。</span>
+                        <a href="https://arxiv.org/abs/2608.25521" class="item-link" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                        <a href="https://arxiv.org/pdf/2608.25521" class="item-link" target="_blank" rel="noopener noreferrer">[PDF]</a>
+                    </p>
+                    <div class="tags"><span>Information Retrieval</span><span>Dense Retrieval</span><span>Query Expansion</span><span>LLMs</span></div>
+                </div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <h3>
                             <span class="en">Deep Fusion Memory: Chunk-Level Parametric Memory</span>
                             <span class="zh">Deep Fusion Memory：chunk-level 参数化记忆</span>
                         </h3>
                     </div>
                     <p class="item-desc">
-                        <span class="en"><strong>Research question.</strong> How can an LLM acquire external knowledge efficiently and use it during generation? Continued pretraining can cause forgetting, while retrieval-augmented generation adds online search overhead. Deep Fusion Memory (DFM) learns external knowledge in an added memory module and integrates it into a frozen LLM's internal computation.</span>
-                        <span class="zh"><strong>研究问题：</strong>如何让大语言模型高效学习外部知识，并在生成过程中有效利用？继续预训练可能造成知识遗忘，而检索增强生成需要承担在线搜索开销。Deep Fusion Memory（DFM）通过新增记忆模块学习外部知识，并将其融入冻结大语言模型的内部计算。</span>
+                        <span class="en">Working on query representations led me to the generation side of the problem. Once we have retrieved useful knowledge, how should it enter a language model's computation? At LUMIA Lab, we explored this question by training a memory predictor on embeddings of text chunks retrieved offline. During generation, it predicts a memory vector for each chunk from the preceding context.</span>
+                        <span class="zh">研究查询表示之后，我开始关注生成端的问题。检索到有用的知识后，该怎样让语言模型在生成时用上它？在 LUMIA Lab，我们用离线检索得到的文本块向量训练记忆预测器。在生成时，预测器根据前文为每个文本块预测一个记忆向量。</span>
                     </p>
                     <p class="item-desc">
-                        <span class="en"><strong>Core method.</strong> A causal memory predictor uses preceding context to predict continuous memory vectors for each chunk, supervised by offline-retrieved chunk embeddings. Tokens within a chunk share this memory; gated cross-attention injects it into selected intermediate decoder layers. Memory prediction and fusion are trained jointly with memory-supervision and language-modeling objectives, while the backbone stays frozen. Inference requires no explicit retrieval.</span>
-                        <span class="zh"><strong>核心方法：</strong>因果记忆预测器根据前文，为每个文本块预测连续记忆向量，并以离线检索得到的文本块嵌入作为监督。同一块内的词元共享记忆，再通过门控交叉注意力将其注入选定的解码器中间层。记忆预测与融合模块在记忆监督和语言建模目标下联合训练，主模型保持冻结；推理时无需显式检索。</span>
+                        <span class="en">I was primarily responsible for designing the <strong>fusion module</strong> in Deep Fusion Memory (DFM). It uses gated cross-attention to bring the predicted memory into selected decoder layers of a frozen language model. This lets the model use what the predictor has learned without running a search at inference time.</span>
+                        <span class="zh">我在 Deep Fusion Memory（DFM）中主要负责设计<strong>融合模块</strong>。它通过门控交叉注意力，把预测的记忆向量引入冻结语言模型的特定解码层。这样，模型在推理时就能直接使用预测器学到的知识，无需在线检索。</span>
                     </p>
                     <figure class="research-figure">
                         <a class="research-figure-image" href="assets/dfm_architecture_final.pdf" target="_blank" rel="noopener noreferrer">
@@ -63,8 +90,8 @@
                         </figcaption>
                     </figure>
                     <p class="item-desc">
-                        <span class="en"><strong>Main results.</strong> Across six QA tasks, DFM improves the average score over the strongest baseline by <strong>12.71%</strong> on Mistral-7B-v0.3 and <strong>11.19%</strong> on Qwen3-8B-Base. Adaptation across code, mathematics, and law yields average gains of <strong>6.51</strong> and <strong>4.38 points</strong> over Qwen3-4B-Base and Qwen3-8B-Base. Compared with token-level parametric memory, training-data construction requires <strong>32× fewer retrieval queries</strong> and <strong>2048× fewer retrieved items</strong>.</span>
-                        <span class="zh"><strong>主要结果：</strong>在六项问答任务上，DFM 相较最强基线的平均得分，在 Mistral-7B-v0.3 和 Qwen3-8B-Base 上分别相对提升 <strong>12.71%</strong> 和 <strong>11.19%</strong>。在代码、数学与法律领域适应中，相较 Qwen3-4B-Base 和 Qwen3-8B-Base，平均提升 <strong>6.51</strong> 和 <strong>4.38 分</strong>。与词元级参数化记忆相比，训练数据构建所需的<strong>检索查询量降至 1/32</strong>，<strong>检索条目量降至 1/2048</strong>。</span>
+                        <span class="en">On Mistral-7B-v0.3, DFM improved the average score across six question-answering tasks by <strong>12.71%</strong> over the strongest baseline. When the fused memory and the model's weights both contain relevant knowledge, how can we tell which source the model draws on to answer a question?</span>
+                        <span class="zh">在 Mistral-7B-v0.3 上，DFM 在六项问答任务上的平均得分比最强基线高 <strong>12.71%</strong>。我接下来想弄清楚，当融合进来的记忆和模型原有的权重都包含相关知识时，我们怎样判断模型在回答问题时依赖了哪一方？</span>
                     </p>
                     <p class="item-desc">
                         <span class="en">Under review at ICLR 2027.</span><span class="zh">ICLR 2027 审稿中。</span>
@@ -72,33 +99,6 @@
                         <a href="https://arxiv.org/pdf/2610.25100" class="item-link" target="_blank" rel="noopener noreferrer">[PDF]</a>
                     </p>
                     <div class="tags"><span>LLMs</span><span>Parametric Memory</span><span>Knowledge Injection</span><span>Domain Adaptation</span></div>
-                </div>
-
-                <div class="item">
-                    <div class="item-header">
-                        <h3>
-                            <span class="en">AnchorQE: Better Integration for Dense Query Expansion</span>
-                            <span class="zh">AnchorQE：面向稠密检索的查询扩展整合</span>
-                        </h3>
-                    </div>
-                    <p class="item-desc">
-                        <span class="en"><strong>Research question.</strong> Why can LLM-generated query expansions hurt a frozen dense retriever? By holding generated text fixed and varying only its integration, this work shows that retrieval quality depends on <strong>how expansions enter the retriever</strong>, as well as what the LLM generates. Expansion-only retrieval can lose the original intent, while text concatenation entangles the query and expansion without explicitly controlling their influence.</span>
-                        <span class="zh"><strong>研究问题：</strong>为什么大语言模型生成的查询扩展，反而可能降低冻结稠密检索器的效果？通过固定生成文本、仅改变整合方式，本研究表明：检索质量不仅取决于生成内容，也取决于<strong>扩展如何接入检索器</strong>。仅使用扩展可能丢失原始意图，而文本拼接将查询与扩展混合编码，无法显式控制二者的影响。</span>
-                    </p>
-                    <p class="item-desc">
-                        <span class="en"><strong>Core method.</strong> AnchorQE separately encodes the original query and expansion, then interpolates their normalized vectors with the query as an explicit anchor. An unsupervised online strategy estimates the expansion weight from a small unlabeled stream prefix, assigning greater trust when expansions retrieve strongly and agree with the query's retrieved evidence. After calibration, each query uses one combined vector and one index request, without retraining the retriever or rebuilding its index.</span>
-                        <span class="zh"><strong>核心方法：</strong>AnchorQE 分别编码原始查询与扩展，再对归一化向量进行插值，以原始查询作为显式锚点。无监督在线策略利用查询流开头的一小部分无标签查询估计扩展权重；只有当扩展的检索能力较强，且与原始查询检索到的证据一致时，才赋予较高信任。校准后，每个查询仅使用一个融合向量、发起一次索引检索，无需重新训练检索器或重建索引。</span>
-                    </p>
-                    <p class="item-desc">
-                        <span class="en"><strong>Main results.</strong> Across TREC-DL, LoTTE, and BEIR, AnchorQE improves retrieval effectiveness by up to <strong>12.89%</strong> over expansion-only or text-concatenation baselines, using the same generated expansions. Online weight estimation also outperforms a fixed weight tuned on a development partition by up to <strong>3.81%</strong>, without task-specific training or relevance labels for calibration.</span>
-                        <span class="zh"><strong>主要结果：</strong>在 TREC-DL、LoTTE 与 BEIR 上，使用相同的生成扩展，AnchorQE 相较仅使用扩展或文本拼接的基线，检索有效性最高相对提升 <strong>12.89%</strong>。在线权重估计相较在开发集上调优的固定权重，最高相对提升 <strong>3.81%</strong>，且无需任务特定训练或用于校准的相关性标注。</span>
-                    </p>
-                    <p class="item-desc">
-                        <span class="en">Accepted to the WSDM 2027 main conference.</span><span class="zh">WSDM 2027 主会已接收。</span>
-                        <a href="https://arxiv.org/abs/2608.25521" class="item-link" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-                        <a href="https://arxiv.org/pdf/2608.25521" class="item-link" target="_blank" rel="noopener noreferrer">[PDF]</a>
-                    </p>
-                    <div class="tags"><span>Information Retrieval</span><span>Dense Retrieval</span><span>Query Expansion</span><span>LLMs</span></div>
                 </div>
             </div>
 

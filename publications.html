@@ -58,8 +58,8 @@
                     </p>
 
                     <p class="publication-highlight">
-                        <span class="en">Deep Fusion Memory learns <strong>chunk-level parametric memory and fuses it into intermediate hidden states</strong> of a frozen LLM, enabling inference without explicit retrieval. Across six QA tasks, it outperforms the strongest baseline by 12.71% on Mistral-7B-v0.3 and 11.19% on Qwen3-8B-Base. Domain adaptation across code, mathematics, and law yields average gains of 6.51 and 4.38 points over Qwen3-4B-Base and Qwen3-8B-Base, respectively.</span>
-                        <span class="zh">Deep Fusion Memory 学习<strong>chunk-level 参数化记忆，并将其融合到冻结大语言模型的中间隐状态</strong>，推理时无需显式检索。在六项问答任务上，相较最强基线，Mistral-7B-v0.3 和 Qwen3-8B-Base 的性能分别提升 12.71% 和 11.19%；在代码、数学与法律领域适应任务上，相较 Qwen3-4B-Base 和 Qwen3-8B-Base，平均得分分别提升 6.51 和 4.38 分。</span>
+                        <span class="en">Deep Fusion Memory fuses learned memory vectors into a frozen language model. Across six question-answering tasks, it improved the average score over the strongest baseline by <strong>12.71%</strong> on Mistral-7B-v0.3 and <strong>11.19%</strong> on Qwen3-8B-Base. Across code, mathematics, and law, domain adaptation yielded average gains of 6.51 points over Qwen3-4B-Base and 4.38 points over Qwen3-8B-Base. Constructing the training targets for chunk-level memory took 1/32 as many retrieval queries and 1/2048 as many retrieved items as token-level memory.</span>
+                        <span class="zh">Deep Fusion Memory 将学到的记忆向量融入冻结的语言模型。在六项问答任务上，相较于最强基线，该方法在 Mistral-7B-v0.3 和 Qwen3-8B-Base 上的平均得分分别相对提升了 <strong>12.71%</strong> 和 <strong>11.19%</strong>。在代码、数学和法律三个领域的适应任务上，平均得分比 Qwen3-4B-Base 高 6.51 分，比 Qwen3-8B-Base 高 4.38 分。与词元级记忆相比，构建文本块级记忆的训练目标所需的检索次数降至 1/32，检索条目数降至 1/2048。</span>
                     </p>
 
                     <div class="publication-actions" aria-label="Publication resources">
@@ -135,8 +135,8 @@
                     </p>
 
                     <p class="publication-highlight">
-                        <span class="en">We show that <strong>how query expansions are integrated into dense retrievers is itself a critical research variable</strong>, not merely a downstream implementation detail. AnchorQE isolates this integration choice and improves retrieval effectiveness by up to 12.89% across TREC-DL, LoTTE, and BEIR without task-specific training.</span>
-                        <span class="zh">我们表明，<strong>查询扩展如何被整合进稠密检索器，本身就是一个关键的研究变量</strong>，而不仅仅是生成之后的实现细节。AnchorQE 将这一 integration choice 单独建模，在无需任务特定训练的情况下，于 TREC-DL、LoTTE 与 BEIR 上最高提升 12.89% 的检索有效性。</span>
+                        <span class="en">AnchorQE encodes a query and its expansion separately, then interpolates their vectors. With the generated expansions held fixed, it improved retrieval effectiveness by up to <strong>12.89%</strong> over expansion-only or text-concatenation baselines across TREC-DL, LoTTE, and BEIR, without task-specific training. Estimating the expansion weight online from unlabeled queries improved retrieval effectiveness by up to <strong>3.81%</strong> over using a fixed weight tuned on a development set.</span>
+                        <span class="zh">AnchorQE 分别对查询和扩展文本进行编码，再对两个向量做插值。在 TREC-DL、LoTTE 和 BEIR 上，使用相同的扩展文本，相较于仅使用扩展或直接拼接文本的基线，检索效果最高相对提升了 <strong>12.89%</strong>，且无需针对任务进行训练。与在开发集上调优的固定权重相比，利用无标签查询在线估计扩展权重，使检索效果最高相对提升了 <strong>3.81%</strong>。</span>
                     </p>
 
                     <div class="publication-actions" aria-label="Publication resources">
