@@ -1,6 +1,6 @@
 %-------------------------
 % 优化版中文简历 - 孙思源
-% 编译器建议：XeLaTeX
+% 使用 XeLaTeX 编译，需安装 Times New Roman。
 %------------------------
 
 \documentclass[letterpaper,11pt]{article}
@@ -16,10 +16,13 @@
 \usepackage{fancyhdr}
 \usepackage{tabularx}
 
-% --- 中文字体配置 (针对 Overleaf 优化) ---
+% 中文正文使用仿宋，粗体使用黑体，西文使用 Times New Roman。
 \usepackage[UTF8, fontset=none]{ctex}
-% 主字体采用仿宋，标题采用黑体，增强层次感
-\setCJKmainfont[BoldFont=FandolHei-Regular.otf, ItalicFont=FandolKai-Regular.otf]{FandolFang-Regular.otf}
+\setmainfont{Times New Roman}
+\setCJKmainfont[
+  BoldFont=FandolHei-Regular.otf,
+  ItalicFont=FandolFang-Regular.otf
+]{FandolFang-Regular.otf}
 \setCJKsansfont{FandolHei-Regular.otf}
 
 \pagestyle{fancy}
@@ -38,6 +41,7 @@
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
+\setlist[itemize]{topsep=5pt, itemsep=3pt, parsep=1pt, partopsep=0pt}
 
 % 标题格式优化：去掉 scshape (不适合中文)，使用粗体
 \titleformat{\section}{
