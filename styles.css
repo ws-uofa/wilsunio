@@ -2,7 +2,7 @@
     --bg-color: #f5f5f7;
     --text-primary: #1d1d1f;
     --text-secondary: #515154;
-    --accent-color: #287C78;
+    --accent-color: #087E77;
     --card-bg: #ffffff;
     --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -64,7 +64,7 @@ body {
 .content-block a { 
     color: var(--accent-color);
     text-decoration: underline; /* 默认显示下划线，明确告知这是链接 */
-    text-decoration-color: rgba(40, 124, 120, 0.3); /* 降低下划线透明度，不喧宾夺主 */
+    text-decoration-color: rgba(8, 126, 119, 0.3); /* 降低下划线透明度，不喧宾夺主 */
     text-underline-offset: 3px; /* 让下划线稍微往下沉，避免切断英文字母的尾巴 (如 g, p, y) */
     margin: 0 4px; 
     transition: text-decoration-color 0.2s ease; /* 添加平滑过渡动画 */
@@ -475,8 +475,8 @@ body.lang-zh .zh { display: inline; }
 }
 
 .publication-badge-review {
-    border-color: rgba(40, 124, 120, 0.22);
-    background: rgba(40, 124, 120, 0.08);
+    border-color: rgba(8, 126, 119, 0.22);
+    background: rgba(8, 126, 119, 0.08);
     color: var(--accent-color);
 }
 
@@ -498,7 +498,7 @@ body.lang-zh .zh { display: inline; }
 .content-block .publication-title a:hover {
     color: var(--accent-color);
     text-decoration: underline;
-    text-decoration-color: rgba(40, 124, 120, 0.35);
+    text-decoration-color: rgba(8, 126, 119, 0.35);
     text-underline-offset: 4px;
 }
 
@@ -522,9 +522,9 @@ body.lang-zh .zh { display: inline; }
 .block-content .publication-highlight {
     margin: 0;
     padding: 13px 15px;
-    border-left: 3px solid rgba(40, 124, 120, 0.55);
+    border-left: 3px solid rgba(8, 126, 119, 0.55);
     border-radius: 0 9px 9px 0;
-    background: rgba(40, 124, 120, 0.045);
+    background: rgba(8, 126, 119, 0.045);
     color: var(--text-secondary);
     font-size: 14.5px;
     line-height: 1.65;
@@ -576,14 +576,14 @@ body.lang-zh .zh { display: inline; }
 }
 
 .content-block .publication-action-primary:hover {
-    border-color: #226965;
-    background: #226965;
+    border-color: #076B65;
+    background: #076B65;
     color: #ffffff;
 }
 
 .publication-toggle[aria-expanded="true"] {
-    border-color: rgba(40, 124, 120, 0.45);
-    background: rgba(40, 124, 120, 0.08);
+    border-color: rgba(8, 126, 119, 0.45);
+    background: rgba(8, 126, 119, 0.08);
     color: var(--accent-color);
 }
 
@@ -642,7 +642,7 @@ body.lang-zh .zh { display: inline; }
 .copy-bibtex:hover {
     border-color: var(--accent-color);
     color: var(--accent-color);
-    background: rgba(40, 124, 120, 0.04);
+    background: rgba(8, 126, 119, 0.04);
 }
 
 .publication-bibtex-panel pre {
