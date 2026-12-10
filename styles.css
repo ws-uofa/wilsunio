@@ -290,8 +290,8 @@ body.lang-zh .zh { display: inline; }
 
 /* --- 圆角矩形照片样式 --- */
 .profile-photo img {
-    width: 180px;         /* 宽度：学术主页建议 160px - 200px 之间 */
-    height: 180px;        /* 高度：设为相同则为正方形，不同则为长方形 */
+    width: 210px;
+    height: 210px;
     object-fit: cover;    /* 核心属性：确保图片裁切时不拉伸变形 */
     
     /* 风格关键：圆角矩形 */
@@ -333,8 +333,8 @@ body.lang-zh .zh { display: inline; }
     }
 
     .profile-photo img {
-        width: 150px;           /* 手机端稍微缩小照片 */
-        height: 150px;
+        width: 180px;
+        height: 180px;
     }
 }
 
