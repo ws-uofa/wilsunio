@@ -672,10 +672,6 @@ body.lang-zh .zh { display: inline; }
         gap: 12px;
     }
 
-    .publication-title {
-        font-size: 18px;
-    }
-
     .block-content .publication-highlight {
         padding: 12px 13px;
         font-size: 14px;
@@ -698,5 +694,35 @@ body.lang-zh .zh { display: inline; }
 
     .publication-bibtex-panel pre {
         font-size: 11.5px;
+    }
+}
+
+@media (max-width: 768px) {
+    .name-title {
+        font-size: 1.875rem;
+    }
+
+    .block-title {
+        font-size: 20px;
+    }
+
+    .item-header h3,
+    .item-header h4,
+    .timeline-title,
+    .publication-title {
+        font-size: 17px;
+    }
+
+    .affiliation {
+        font-size: 16px;
+    }
+
+    .block-content p,
+    .timeline-org {
+        font-size: 15px;
+    }
+
+    .timeline-details li {
+        font-size: 14px;
     }
 }
