@@ -2,7 +2,7 @@
     --bg-color: #f5f5f7;
     --text-primary: #1d1d1f;
     --text-secondary: #515154;
-    --accent-blue: #0066cc;
+    --accent-color: #287C78;
     --card-bg: #ffffff;
     --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -41,7 +41,7 @@ body {
 .nav-links a.active {
     opacity: 1;
     font-weight: 600;
-    color: var(--accent-blue);
+    color: var(--accent-color);
 }
 
 .container { max-width: 860px; margin: 0 auto; padding: 120px 20px 60px; }
@@ -51,7 +51,7 @@ body {
 .name-title { font-size: 42px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 8px; }
 .affiliation { font-size: 18px; color: var(--text-secondary); margin-bottom: 16px; }
 .quick-links { font-size: 15px; color: var(--text-secondary); }
-.quick-links a { color: var(--accent-blue); text-decoration: none; margin: 0 4px; }
+.quick-links a { color: var(--accent-color); text-decoration: none; margin: 0 4px; }
 .quick-links a:hover { text-decoration: underline; }
 
 /* 等宽内容块 */
@@ -62,16 +62,16 @@ body {
 }
 /* 修改后的超链接样式 */
 .content-block a { 
-    color: var(--accent-blue); 
+    color: var(--accent-color);
     text-decoration: underline; /* 默认显示下划线，明确告知这是链接 */
-    text-decoration-color: rgba(0, 102, 204, 0.3); /* 降低下划线透明度，不喧宾夺主 */
+    text-decoration-color: rgba(40, 124, 120, 0.3); /* 降低下划线透明度，不喧宾夺主 */
     text-underline-offset: 3px; /* 让下划线稍微往下沉，避免切断英文字母的尾巴 (如 g, p, y) */
     margin: 0 4px; 
     transition: text-decoration-color 0.2s ease; /* 添加平滑过渡动画 */
 }
 
 .content-block a:hover { 
-    text-decoration-color: var(--accent-blue); /* 鼠标悬停时下划线变实，增加交互反馈 */
+    text-decoration-color: var(--accent-color); /* 鼠标悬停时下划线变实，增加交互反馈 */
 }
 .block-title { font-size: 22px; font-weight: 600; margin-bottom: 24px; border-bottom: 1px solid #e5e5ea; padding-bottom: 12px; }
 .block-content p { font-size: 16px; color: var(--text-secondary); }
@@ -97,7 +97,7 @@ body {
 /* 移除之前可能存在的 margin-left */
 .item-link {
     font-size: 14px;
-    color: var(--accent-blue);
+    color: var(--accent-color);
     opacity: 0.87;
     text-decoration: none !important;
     margin: 0; /* 清除默认边距 */
@@ -123,7 +123,7 @@ body {
 }
 
 .research-figure-image:focus-visible {
-    outline: 2px solid var(--accent-blue);
+    outline: 2px solid var(--accent-color);
     outline-offset: 4px;
 }
 
@@ -147,7 +147,7 @@ body {
 .paper-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
 .paper-authors { font-size: 15px; color: var(--text-secondary); margin-bottom: 4px; }
 .paper-venue { font-size: 15px; font-weight: 500; color: #1d1d1f; margin-bottom: 8px; }
-.paper-links a { font-size: 14px; color: var(--accent-blue); text-decoration: none; margin-right: 12px; }
+.paper-links a { font-size: 14px; color: var(--accent-color); text-decoration: none; margin-right: 12px; }
 .paper-links a:hover { text-decoration: underline; }
 
 .footer { text-align: center; padding: 40px 20px; font-size: 13px; color: var(--text-secondary); }
@@ -383,7 +383,7 @@ body.lang-zh .zh { display: inline; }
 .timeline-org {
     font-size: 16px;
     font-weight: 500;
-    color: var(--accent-blue);
+    color: var(--accent-color);
     margin: 0;
 }
 
@@ -475,9 +475,9 @@ body.lang-zh .zh { display: inline; }
 }
 
 .publication-badge-review {
-    border-color: rgba(0, 102, 204, 0.22);
-    background: rgba(0, 102, 204, 0.08);
-    color: var(--accent-blue);
+    border-color: rgba(40, 124, 120, 0.22);
+    background: rgba(40, 124, 120, 0.08);
+    color: var(--accent-color);
 }
 
 .publication-title {
@@ -496,9 +496,9 @@ body.lang-zh .zh { display: inline; }
 }
 
 .content-block .publication-title a:hover {
-    color: var(--accent-blue);
+    color: var(--accent-color);
     text-decoration: underline;
-    text-decoration-color: rgba(0, 102, 204, 0.35);
+    text-decoration-color: rgba(40, 124, 120, 0.35);
     text-underline-offset: 4px;
 }
 
@@ -522,9 +522,9 @@ body.lang-zh .zh { display: inline; }
 .block-content .publication-highlight {
     margin: 0;
     padding: 13px 15px;
-    border-left: 3px solid rgba(0, 102, 204, 0.55);
+    border-left: 3px solid rgba(40, 124, 120, 0.55);
     border-radius: 0 9px 9px 0;
-    background: rgba(0, 102, 204, 0.045);
+    background: rgba(40, 124, 120, 0.045);
     color: var(--text-secondary);
     font-size: 14.5px;
     line-height: 1.65;
@@ -564,27 +564,27 @@ body.lang-zh .zh { display: inline; }
 .publication-action:hover {
     border-color: #b8b8bd;
     background: var(--bg-color);
-    color: var(--accent-blue);
+    color: var(--accent-color);
     text-decoration: none;
     transform: translateY(-1px);
 }
 
 .content-block .publication-action-primary {
-    border-color: var(--accent-blue);
-    background: var(--accent-blue);
+    border-color: var(--accent-color);
+    background: var(--accent-color);
     color: #ffffff;
 }
 
 .content-block .publication-action-primary:hover {
-    border-color: #0055ad;
-    background: #0055ad;
+    border-color: #226965;
+    background: #226965;
     color: #ffffff;
 }
 
 .publication-toggle[aria-expanded="true"] {
-    border-color: rgba(0, 102, 204, 0.45);
-    background: rgba(0, 102, 204, 0.08);
-    color: var(--accent-blue);
+    border-color: rgba(40, 124, 120, 0.45);
+    background: rgba(40, 124, 120, 0.08);
+    color: var(--accent-color);
 }
 
 .publication-panel {
@@ -640,9 +640,9 @@ body.lang-zh .zh { display: inline; }
 }
 
 .copy-bibtex:hover {
-    border-color: var(--accent-blue);
-    color: var(--accent-blue);
-    background: rgba(0, 102, 204, 0.04);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background: rgba(40, 124, 120, 0.04);
 }
 
 .publication-bibtex-panel pre {
